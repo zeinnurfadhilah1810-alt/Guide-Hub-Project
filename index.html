@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samudra Stay · Ruang Keputusan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--sf:#fff;--fg:#1b2a2f;--mu:#5b6b70;--ln:#e1ded4;--ac:#0f6e6a;--ai:#fff;--wm:#b8621f;--gd:#2f7d4f;--bd:#a9402d;--ch:#ebe8de;--tn:#dcebe8;--side:#0d3b3a;--sf2:#cfe6e3;--bdt:#f5dcd6;--wmt:#f5e3cf;--gdt:#d9eee0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f191b;--sf:#162326;--fg:#eceee8;--mu:#9db0b2;--ln:#2a3c40;--ac:#4fb8b2;--ai:#0b1719;--wm:#e39a5b;--gd:#6cc08f;--bd:#e9836f;--ch:#1e3034;--tn:#1d3b3a;--side:#0a1315;--sf2:#9fd3cf;--bdt:#3d2420;--wmt:#3b2a18;--gdt:#183626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f191b;--sf:#162326;--fg:#eceee8;--mu:#9db0b2;--ln:#2a3c40;--ac:#4fb8b2;--ai:#0b1719;--wm:#e39a5b;--gd:#6cc08f;--bd:#e9836f;--ch:#1e3034;--tn:#1d3b3a;--side:#0a1315;--sf2:#9fd3cf;--bdt:#3d2420;--wmt:#3b2a18;--gdt:#183626;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 Inter,system-ui,sans-serif;min-height:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:30px;line-height:1.2}h2{font-size:19px}h3{font-size:15px}
+.mu{color:var(--mu)}.num{font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:var(--fg)}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--ln);background:var(--sf);padding:7px 13px;min-height:38px}
+button:hover{border-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);color:var(--ai);border-color:var(--ac);font-weight:600}
+button.pri:disabled{opacity:.55;cursor:default}
+select,textarea{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:38px}
+input[type=range]{width:100%;accent-color:var(--ac);min-height:24px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--side);color:#e8f1ef;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{font:600 22px Fraunces,Georgia,serif;margin:0 8px 4px}
+.side small{color:#9db8b5;margin:0 8px 14px;display:block}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.nb{background:transparent;border:0;color:#cfe0de;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px}
+.nb:hover{background:rgba(255,255,255,.08)}
+.nb[aria-current=page]{background:#e8f1ef;color:#0d3b3a;font-weight:600}
+.badge{background:var(--wm);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;font-weight:600}
+.side .sp{flex:1}
+.main{padding:22px clamp(16px,3vw,36px) 48px;min-width:0;max-width:1180px;width:100%}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar .r{display:flex;gap:8px;flex-wrap:wrap}
+.hero{background:var(--side);color:#eaf3f1;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;margin-bottom:18px}
+.hero h1{color:#fff}.hero p{margin:8px 0 0;color:#b9d2cf;max-width:56ch}
+.hero .rec{background:rgba(255,255,255,.08);border-radius:14px;padding:14px}
+.hero .rec b{font:500 17px Fraunces,Georgia,serif;display:block;margin:4px 0 10px;color:#fff}
+.hero .rec span{color:#9fd3cf;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px 14px}
+.kpi .v{font:600 23px Inter;font-variant-numeric:tabular-nums;margin:2px 0}
+.kpi svg{width:100%;height:30px;display:block}
+.d{font-size:12px;font-weight:600}.up{color:var(--gd)}.dn{color:var(--bd)}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px;min-width:0}
+.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--ch);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;min-height:30px;padding:3px 11px}
+.seg button[aria-pressed=true]{background:var(--sf);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.read{min-height:24px;font-size:13px;margin-bottom:4px}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 10px;background:var(--ch);font-weight:500}
+.pill.bad{background:var(--bdt);color:var(--bd)}.pill.wm{background:var(--wmt);color:var(--wm)}.pill.gd{background:var(--gdt);color:var(--gd)}
+.al{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--ln)}
+.al:last-child{border-bottom:0}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.dot.bad{background:var(--bd)}.dot.wm{background:var(--wm)}.dot.gd{background:var(--gd)}
+.al div{flex:1;min-width:0}
+.hm{display:grid;grid-template-columns:70px repeat(7,1fr);gap:3px;font-size:11px;align-items:center}
+.hm i{display:block;height:26px;border-radius:5px;background:var(--ac)}
+.hm span.h{text-align:center;color:var(--mu)}
+.note{background:var(--tn);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+.steps{display:flex;gap:4px;margin:0 0 16px;padding:0;list-style:none;overflow-x:auto}
+.steps li{flex:1;min-width:92px;font-size:12px;color:var(--mu);border-top:3px solid var(--ln);padding-top:6px}
+.steps li.on{border-color:var(--ac);color:var(--fg);font-weight:600}
+.steps li.ok{border-color:var(--gd);color:var(--gd)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button[aria-pressed=true]{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.alt{display:block;width:100%;text-align:left;border-radius:12px;padding:11px 12px;margin-bottom:8px;background:var(--sf)}
+.alt[aria-pressed=true]{border:2px solid var(--ac);background:var(--tn)}
+.stk{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--ch);margin-top:7px}
+.stk i{display:block;height:100%}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:13px}
+.row:last-child{border-bottom:0}
+.wl{margin-bottom:10px;font-size:13px}.wl div{display:flex;justify-content:space-between}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--ch) 0);display:grid;place-items:center;flex:none}
+.ring b{width:60px;height:60px;border-radius:50%;background:var(--sf);display:grid;place-items:center;font:600 20px Inter}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:500}.tw{overflow-x:auto}
+.empty{text-align:center;padding:34px 10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;max-width:90vw;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+svg text{fill:var(--mu);font-size:11px;font-family:Inter,sans-serif}
+.tip{animation:pop .25s ease-out}@keyframes pop{from{opacity:.3;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.tip{animation:none}}
+details{border-top:1px solid var(--ln);padding:6px 0}
+summary{cursor:pointer;font-weight:600;min-height:38px;display:flex;align-items:center}
+details h4{font:600 13px Inter,sans-serif;margin:14px 0 6px}
+.calc table{font-size:12px}.calc td,.calc th{padding:6px 7px;white-space:nowrap}
+.fm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--mu);margin:4px 0}
+tr.best td{font-weight:600;background:var(--tn)}
+@media (max-width:960px){
+ .app{grid-template-columns:1fr}
+ .side{position:sticky;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px 12px;z-index:20;gap:8px}
+ .brand{margin:0}.side small,.side .sp{display:none}
+ .side nav{flex-direction:row;overflow-x:auto;flex:1}.nb{white-space:nowrap;padding:8px 11px}
+ .hero,.g2,.g3{grid-template-columns:1fr}
+}
+</style></head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="brand">Samudra Stay</div><small>Ruang keputusan pengelola</small>
+  <nav id="nav" aria-label="Navigasi utama"></nav>
+  <div class="sp"></div>
+  <button id="th" onclick="toggleTheme()" aria-label="Ganti tema terang atau gelap">Tema gelap</button>
+ </aside>
+ <main class="main" id="main" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const $=s=>document.querySelector(s),rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtK=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' jt':Math.round(n/1e3)+' rb';
+const PROPS={all:{n:'Semua properti',o:78,adr:485000,sc:8.4,rm:120,s:0},bch:{n:'Samudra Beach Hotel',o:82,adr:910000,sc:8.7,rm:40,s:4},ubd:{n:'Villa Lembah Ubud',o:88,adr:2050000,sc:9.1,rm:5,s:7},kng:{n:'Wisma Kenanga',o:71,adr:340000,sc:8.2,rm:19,s:2}};
+const ROOMS=[{n:'Standar',p:520000,o:64,e:1.3},{n:'Deluxe',p:700000,o:86,e:.7},{n:'Suite',p:1100000,o:92,e:.5},{n:'Keluarga',p:640000,o:58,e:1.5}];
+/* ---------- Kriteria dan data alternatif (data contoh / dummy) ---------- */
+const CRIT=[
+ {n:'Pendapatan',u:'Rp jt/bln',t:'b',d:'Perkiraan tambahan pendapatan per bulan'},
+ {n:'Biaya',u:'Rp jt',t:'c',d:'Biaya implementasi'},
+ {n:'Kepuasan tamu',u:'skala 1–5',t:'b',d:'Dampak ke kepuasan tamu (1 sangat negatif, 5 sangat positif)'},
+ {n:'Risiko',u:'skala 1–5',t:'c',d:'Risiko kegagalan atau efek samping (1 sangat rendah, 5 sangat tinggi)'},
+ {n:'Waktu',u:'hari',t:'c',d:'Lama sampai berjalan penuh'}];
+const CR=CRIT.map(c=>c.n);
+const CC=['#0f6e6a','#b8621f','#2f6f8f','#6a4c8c','#8c5a2b'];
+const fx=(x,d=3)=>Number(x).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fRaw=(j,v)=>[`Rp ${fx(v,1)} jt/bln`,`Rp ${fx(v,1)} jt`,`${v} dari 5`,`${v} dari 5`,`${v} hari`][j];
+const fr=v=>v>=1?String(Math.round(v)):'1/'+Math.round(1/v);
+/* ---------- AHP: matriks perbandingan berpasangan (sudah ditentukan) ----------
+   Isi segitiga atas, urutan pasangan: P-B, P-K, P-R, P-W, B-K, B-R, B-W, K-R, K-W, R-W
+   (P pendapatan, B biaya, K kepuasan, R risiko, W waktu), skala Saaty 1–9. */
+const mk=u=>{const n=5,M=Array.from({length:n},()=>Array(n).fill(1));let k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){M[i][j]=u[k];M[j][i]=1/u[k];k++}return M};
+const AHP={
+ 'Seimbang':mk([2,1,3,3,1/2,2,2,3,3,1]),
+ 'Maksimalkan pendapatan':mk([3,3,5,5,1,2,2,2,2,1]),
+ 'Jaga kepuasan tamu':mk([2,1/3,1,2,1/4,1/2,1,3,5,2]),
+ 'Hemat biaya':mk([1/3,1,2,2,3,4,5,2,2,1]),
+ 'Minim risiko':mk([1,1,1/3,2,1,1/3,2,1/3,2,4])};
+const RI={1:0,2:0,3:.58,4:.9,5:1.12,6:1.24,7:1.32,8:1.41,9:1.45,10:1.49};
+function ahp(M){const n=M.length,cs=M[0].map((_,j)=>M.reduce((a,r)=>a+r[j],0)),N=M.map(r=>r.map((v,j)=>v/cs[j])),w=N.map(r=>r.reduce((a,b)=>a+b,0)/n),Aw=M.map(r=>r.reduce((a,v,j)=>a+v*w[j],0)),lam=Aw.reduce((a,v,i)=>a+v/w[i],0)/n,ci=(lam-n)/(n-1),cr=RI[n]?ci/RI[n]:0;return{M,cs,N,w,Aw,lam,ci,cr}}
+const AHPR=Object.fromEntries(Object.entries(AHP).map(([k,M])=>[k,ahp(M)]));
+/* alts: [nama, [pendapatan Rp jt/bln, biaya Rp jt, kepuasan 1-5, risiko 1-5, waktu hari]] */
+const PR=[
+{k:'Harga',t:'Kamar Deluxe hampir penuh di akhir pekan',m:[['Okupansi Deluxe','86%'],['Permintaan Jum-Sab','90 dari 100'],['Target','Naikkan RevPAR']],sev:'bad',alts:[
+ ['Naikkan 12% Jum-Sab',[8.1,0.5,2,4,2]],['Naikkan 6% bertahap',[5.2,0.5,3,2,14]],['Paket Deluxe + sarapan',[6.4,3.5,5,2,10]],['Pertahankan harga',[1.0,0.3,3,2,1]]]},
+{k:'Promosi',t:'Diskon last minute 20% tidak menambah okupansi',m:[['Kenaikan okupansi','+2 poin'],['Diskon','20%'],['Dampak','Margin tergerus']],sev:'wm',alts:[
+ ['Hentikan diskon',[4.8,0.3,2,3,1]],['Turunkan ke 10%',[2.6,0.3,3,2,1]],['Ganti promo pesan langsung',[6.2,4.0,4,3,21]],['Pertahankan 20%',[0.5,0.3,4,4,1]]]},
+{k:'Layanan',t:'Kebersihan kamar dan check-in di bawah standar',m:[['Kebersihan','7,6'],['Kecepatan check-in','7,1'],['Target','8,0']],sev:'wm',alts:[
+ ['Tambah 2 petugas housekeeping',[3.0,9.0,5,1,14]],['Check-in digital',[3.5,15.0,4,3,30]],['Atur ulang shift',[1.8,1.0,3,2,7]],['Pelatihan dan checklist',[2.2,3.0,4,2,10]]]},
+{k:'Fasilitas',t:'AC kamar 204-207 sering dikeluhkan',m:[['Keluhan per bulan','18'],['Biaya ganti per unit','Rp 5.500.000'],['Prioritas','Tinggi']],sev:'bad',alts:[
+ ['Ganti keempat unit',[4.5,22.0,5,1,5]],['Servis berkala',[2.0,2.4,3,4,3]],['Ganti bertahap',[3.8,11.0,4,2,30]],['Kompensasi tamu saja',[0.3,1.8,2,5,1]]]}];
+const ST={v:'ringkasan',prop:'all',rng:14,pi:0,sel:{},w:PR.map(()=>AHPR['Seimbang'].w.map(x=>x*100)),src:PR.map(()=>'Seimbang'),open:{2:true},room:1,pct:8,log:[],done:{}};
+try{const s=JSON.parse(localStorage.getItem('ss-log')||'null');if(s){ST.log=s.log;ST.done=s.done}}catch(e){}
+if(!ST.log.length)ST.log=[{t:'14 Nov 2026',p:'Promosi: paket 3 malam',a:'Turunkan ke 10%',s:'0,612',w:'AHP · Seimbang',n:'Margin terlalu tipis.',st:'Dievaluasi'}];
+const save=()=>{try{localStorage.setItem('ss-log',JSON.stringify({log:ST.log,done:ST.done}))}catch(e){}};
+/* ---------- TOPSIS ---------- */
+function topsis(X,w){const ws=w.reduce((a,b)=>a+b,0)||1,W=w.map(v=>v/ws);
+ const div=W.map((_,j)=>Math.sqrt(X.reduce((a,r)=>a+r[j]*r[j],0))||1);
+ const R=X.map(r=>r.map((v,j)=>v/div[j])),Y=R.map(r=>r.map((v,j)=>v*W[j]));
+ const col=j=>Y.map(r=>r[j]),Ap=W.map((_,j)=>CRIT[j].t==='b'?Math.max(...col(j)):Math.min(...col(j))),An=W.map((_,j)=>CRIT[j].t==='b'?Math.min(...col(j)):Math.max(...col(j)));
+ const Dp=Y.map(r=>Math.sqrt(r.reduce((a,v,j)=>a+(v-Ap[j])**2,0))),Dn=Y.map(r=>Math.sqrt(r.reduce((a,v,j)=>a+(v-An[j])**2,0)));
+ const C=Dp.map((d,i)=>d+Dn[i]?Dn[i]/(d+Dn[i]):0);return{W,div,R,Y,Ap,An,Dp,Dn,C}}
+/* ---------- SAW (pembanding) ---------- */
+function saw(X,w){const ws=w.reduce((a,b)=>a+b,0)||1,W=w.map(v=>v/ws),mx=W.map((_,j)=>Math.max(...X.map(r=>r[j]))),mn=W.map((_,j)=>Math.min(...X.map(r=>r[j])));
+ const Rn=X.map(r=>r.map((v,j)=>CRIT[j].t==='b'?v/mx[j]:mn[j]/v)),V=Rn.map(r=>r.reduce((a,v,j)=>a+v*W[j],0));return{W,mx,mn,Rn,V}}
+const rank=(pi,w=ST.w[pi])=>{const X=PR[pi].alts.map(a=>a[1]),T=topsis(X,w),S=saw(X,w),so=S.V.map((_,i)=>i).sort((a,b)=>S.V[b]-S.V[a]);
+ return PR[pi].alts.map((a,i)=>({n:a[0],c:a[1],i,s:T.C[i],dp:T.Dp[i],dn:T.Dn[i],v:S.V[i],sr:so.indexOf(i)+1})).sort((a,b)=>b.s-a.s)};
+const dowAdj=[-12,-8,-4,0,10,14,6];
+function series(n,prop){const p=PROPS[prop];return Array.from({length:n},(_,i)=>{const d=new Date(2026,10,21+i),dw=(d.getDay()+6)%7;const dem=clamp(Math.round(p.o-6+dowAdj[dw]+4*Math.sin(i*1.3+p.s)),20,99);return{d,dem,pr:Math.round(p.adr*(0.9+dem/100*.4)/1000)}})}
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2800)}
+function toggleTheme(){const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';$('#th').textContent=dark?'Tema gelap':'Tema terang'}
+const pending=()=>PR.map((_,i)=>i).filter(i=>!ST.done[i]);
+const VIEWS=[['ringkasan','Ringkasan'],['keputusan','Pusat keputusan'],['simulasi','Simulasi harga'],['riwayat','Riwayat keputusan']];
+function go(v){location.hash=v}
+function route(){const h=location.hash.slice(1);ST.v=VIEWS.some(x=>x[0]===h)?h:'ringkasan';draw();window.scrollTo(0,0)}
+function draw(){
+ $('#nav').innerHTML=VIEWS.map(([k,l])=>`<button class="nb" ${ST.v===k?'aria-current="page"':''} onclick="go('${k}')">${l}${k==='keputusan'&&pending().length?`<span class="badge">${pending().length}</span>`:''}</button>`).join('');
+ ({ringkasan:vRingkasan,keputusan:vKeputusan,simulasi:vSimulasi,riwayat:vRiwayat})[ST.v]();
+}
+/* ---------- Ringkasan ---------- */
+function spark(a,c){const mx=Math.max(...a),mn=Math.min(...a),pts=a.map((v,i)=>[i*100/(a.length-1),26-(v-mn)/(mx-mn||1)*22].join(',')).join(' ');return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+function vRingkasan(){
+ const p=PROPS[ST.prop],pn=pending(),top=pn.length?pn[0]:null,rk=top!==null?rank(top)[0]:null,rev=p.o/100*p.adr;
+ const hist=Array.from({length:14},(_,i)=>p.o-8+Math.round(7*Math.sin(i*.7+p.s)+i*.5));
+ const K=[['Okupansi',p.o+'%','+3,2 poin',1,hist],['ADR',rp(p.adr),'+4,1%',1,hist.map(v=>v*1.1)],['RevPAR',rp(rev),'+7,6%',1,hist.map(v=>v*v)],['Skor ulasan',String(p.sc).replace('.',','),'-0,2',0,hist.map((v,i)=>v+(i%3)*3)],['Pendapatan 7 hari',fmtK(rev*p.rm*7).replace('jt',' jt'),'+5,9%',1,hist.map(v=>v+4)]];
+ $('#main').innerHTML=`<div class="bar"><div><h1>Selamat datang, Pengelola</h1><span class="mu">Sabtu, 21 November 2026 · data contoh</span></div><div class="r"><label class="mu">Properti <select id="ps" onchange="ST.prop=this.value;vRingkasan()" aria-label="Pilih properti">${Object.entries(PROPS).map(([k,v])=>`<option value="${k}" ${ST.prop===k?'selected':''}>${v.n}</option>`).join('')}</select></label></div></div>
+ <section class="hero"><div><h1>${pn.length?pn.length+' keputusan menunggu Anda':'Semua keputusan sudah ditindaklanjuti'}</h1><p>${pn.length?'Bobot prioritas dihitung dengan AHP dan alternatif diperingkat dengan TOPSIS. Tinjau perhitungannya, lalu putuskan.':'Pantau hasilnya di riwayat keputusan dan evaluasi setelah satu minggu.'}</p></div>
+ ${rk?`<div class="rec"><span>${PR[top].k} · saran teratas</span><b>${esc(rk.n)}</b><button class="pri" onclick="ST.pi=${top};go('keputusan')">Tinjau dan putuskan</button></div>`:`<div class="rec"><span>Langkah berikutnya</span><b>Evaluasi keputusan</b><button class="pri" onclick="go('riwayat')">Buka riwayat</button></div>`}</section>
+ <div class="kpis">${K.map(k=>`<div class="kpi"><span class="mu">${k[0]}</span><div class="v">${k[1]}</div><span class="d ${k[3]?'up':'dn'}">${k[3]?'▲':'▼'} ${k[2]} <span class="mu" style="font-weight:400">vs minggu lalu</span></span>${spark(k[4],k[3]?'var(--ac)':'var(--wm)')}</div>`).join('')}</div>
+ <div class="g2"><section class="panel"><div class="ph"><h2>Proyeksi permintaan dan harga</h2><div class="seg" role="group" aria-label="Rentang hari">${[7,14,30].map(n=>`<button aria-pressed="${ST.rng===n}" onclick="ST.rng=${n};vRingkasan()">${n} hari</button>`).join('')}</div></div><div class="read" id="rd" aria-live="polite"></div><div id="ch"></div><div class="note" id="chn"></div></section>
+ <section class="panel"><h2 style="margin-bottom:6px">Peringatan</h2>${PR.map((q,i)=>`<div class="al"><span class="dot ${ST.done[i]?'gd':q.sev}"></span><div><b style="font-weight:500">${q.t}</b><br><span class="mu">${q.k} · ${ST.done[i]?'sudah diputuskan':q.m[0][0]+' '+q.m[0][1]}</span></div><button onclick="ST.pi=${i};go('keputusan')" aria-label="Analisis ${esc(q.t)}">Analisis</button></div>`).join('')}</section></div>
+ <div class="g2" style="grid-template-columns:1fr 1.3fr"><section class="panel"><h2 style="margin-bottom:10px">Okupansi per tipe kamar</h2>${ROOMS.map((r,i)=>`<button class="alt" style="margin:0 0 8px" onclick="ST.room=${i};go('simulasi')" aria-label="Simulasikan harga ${r.n}"><div class="row" style="border:0;padding:0"><span>${r.n}</span><b class="num">${r.o}%</b></div><div class="stk"><i style="width:${r.o}%;background:${r.o<60?'var(--wm)':'var(--ac)'}"></i></div></button>`).join('')}<div class="note">Ketuk tipe kamar untuk menyimulasikan perubahan harga.</div></section>
+ <section class="panel"><h2 style="margin-bottom:10px">Peta okupansi 7 hari ke depan</h2><div class="hm"><span></span>${series(7,'all').map(x=>`<span class="h">${x.d.toLocaleDateString('id-ID',{weekday:'short'})}</span>`).join('')}${ROOMS.map((r,ri)=>`<span>${r.n}</span>`+series(7,'all').map(x=>{const dw=(x.d.getDay()+6)%7,v=clamp(r.o+dowAdj[dw]*0.9+ri*2,25,99);return`<i style="opacity:${(v/100*.85+.1).toFixed(2)}" title="${r.n}: ${Math.round(v)}%"></i>`}).join('')).join('')}</div><p class="mu" style="font-size:12px;margin:10px 0 0">Warna lebih pekat berarti okupansi lebih tinggi.</p></section></div>`;
+ drawChart();
+}
+function drawChart(){
+ const s=series(ST.rng,ST.prop),W=640,H=230,L=34,R=12,T=12,B=26,x=i=>L+i*(W-L-R)/(s.length-1),yd=v=>T+(1-v/100)*(H-T-B),mp=Math.max(...s.map(a=>a.pr))*1.1,yp=v=>T+(1-v/mp)*(H-T-B);
+ const ld=s.map((a,i)=>x(i)+','+yd(a.dem)).join(' '),lp=s.map((a,i)=>x(i)+','+yp(a.pr)).join(' '),pk=s.reduce((m,a,i)=>a.dem>s[m].dem?i:m,0);
+ const step=Math.ceil(s.length/7);
+ $('#ch').innerHTML=`<svg id="sv" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Grafik proyeksi indeks permintaan dan harga disarankan" style="touch-action:pan-y">
+ ${[0,50,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${yd(v)}" y2="${yd(v)}" stroke="var(--ln)"/><text x="${L-6}" y="${yd(v)+4}" text-anchor="end">${v}</text>`).join('')}
+ <polygon points="${L},${yd(0)} ${ld} ${x(s.length-1)},${yd(0)}" fill="var(--ac)" opacity=".12"/>
+ <polyline points="${ld}" fill="none" stroke="var(--ac)" stroke-width="2.5"/><polyline points="${lp}" fill="none" stroke="var(--wm)" stroke-width="2.5" stroke-dasharray="6 4"/>
+ ${s.map((a,i)=>i%step===0?`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${a.d.getDate()}/${a.d.getMonth()+1}</text>`:'').join('')}
+ <line id="vl" y1="${T}" y2="${H-B}" stroke="var(--fg)" stroke-opacity=".35"/><circle id="c1" r="5" fill="var(--ac)"/><circle id="c2" r="5" fill="var(--wm)"/>
+ <rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="ov"/></svg>
+ <div class="mu" style="font-size:12px"><span style="color:var(--ac)">━</span> Indeks permintaan &nbsp; <span style="color:var(--wm)">╍</span> Harga disarankan (ribu rupiah)</div>`;
+ const set=i=>{i=clamp(i,0,s.length-1);const a=s[i];$('#vl').setAttribute('x1',x(i));$('#vl').setAttribute('x2',x(i));$('#c1').setAttribute('cx',x(i));$('#c1').setAttribute('cy',yd(a.dem));$('#c2').setAttribute('cx',x(i));$('#c2').setAttribute('cy',yp(a.pr));$('#rd').innerHTML=`<b>${a.d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})}</b> · permintaan <b class="num">${a.dem}</b> · harga disarankan <b class="num">${rp(a.pr*1000)}</b>`};
+ const ov=$('#ov');ov.onpointermove=e=>{const r=$('#sv').getBoundingClientRect();set(Math.round(((e.clientX-r.left)/r.width*W-L)/((W-L-R)/(s.length-1))))};set(pk);
+ const hi=s.filter(a=>a.dem>=85).length,av=Math.round(s.reduce((a,b)=>a+b.dem,0)/s.length);
+ $('#chn').innerHTML=`Rata-rata indeks ${av}. ${hi?hi+' hari berpermintaan tinggi (85 ke atas), paling padat '+s[pk].d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})+'. Pertimbangkan menaikkan harga pada hari itu.':'Tidak ada hari dengan permintaan di atas 85, jadi harga tetap aman.'}`;
+}
+/* ---------- Pusat keputusan ---------- */
+function stage(i){const l=ST.log.find(x=>x.pid===i);return !ST.done[i]?4:(l&&l.st==='Dievaluasi'?8:6)}
+function vKeputusan(){
+ const i=ST.pi,q=PR[i],S=['Masalah','Filter data','Analisis','Alternatif','Rekomendasi','Keputusan','Monitoring','Evaluasi'],g=stage(i);
+ $('#main').innerHTML=`<div class="bar"><div><h1>Pusat keputusan</h1><span class="mu">Bobot kriteria dari AHP, peringkat alternatif dari TOPSIS, SAW sebagai pembanding. Memakai data contoh.</span></div></div>
+ <ol class="steps" aria-label="Alur keputusan">${S.map((s,k)=>`<li class="${k<g?'ok':k===g?'on':''}" ${k===g?'aria-current="step"':''}>${s}</li>`).join('')}</ol>
+ <div class="chips" role="group" aria-label="Pilih masalah">${PR.map((p,k)=>`<button aria-pressed="${k===i}" onclick="ST.pi=${k};vKeputusan()">${ST.done[k]?'✓ ':''}${p.k}</button>`).join('')}</div>
+ <div class="g3"><section class="panel"><span class="pill ${ST.done[i]?'gd':q.sev}">${ST.done[i]?'Sudah diputuskan':q.sev==='bad'?'Risiko tinggi':'Perlu perhatian'}</span><h2 style="margin:10px 0">${q.t}</h2>${q.m.map(m=>`<div class="row"><span class="mu">${m[0]}</span><b class="num">${m[1]}</b></div>`).join('')}
+ <h3 style="margin:18px 0 8px">Profil prioritas (AHP)</h3><div class="chips" role="group" aria-label="Profil prioritas AHP" style="margin-bottom:8px">${Object.keys(AHP).map(n=>`<button data-pre="${n}" aria-pressed="${ST.src[i]===n}" style="min-height:30px;padding:3px 10px;font-size:12px" onclick="setPre('${n}')">${n}</button>`).join('')}</div>
+ <div id="src" style="margin-bottom:12px"></div>
+ ${CRIT.map((c,k)=>`<div class="wl"><div><label for="w${k}" title="${c.d}">${c.n} <span class="mu" style="font-size:11px">${c.t==='b'?'benefit':'cost'}</span></label><b class="num" id="wv${k}"></b></div><input id="w${k}" type="range" min="0" max="70" step="0.1" value="${ST.w[i][k]}" oninput="setW(${k},+this.value)"></div>`).join('')}
+ <p class="mu" style="font-size:12px;margin:4px 0 0">Geser slider untuk bobot manual (dinormalisasi otomatis). Pilih profil untuk kembali ke bobot AHP.</p></section>
+ <div id="mid"></div><div id="rec"></div></div>
+ <section class="panel calc" id="calc" style="margin-top:16px"></section>`;
+ drawRes();
+}
+function setW(k,v){const w=ST.w[ST.pi];w[k]=v;if(w.every(x=>!x))w[k]=1;ST.src[ST.pi]='Manual';drawRes()}
+function setPre(n){ST.w[ST.pi]=AHPR[n].w.map(x=>x*100);ST.src[ST.pi]=n;ST.sel[ST.pi]=undefined;vKeputusan();toast('Bobot AHP: '+n)}
+function drawRes(){
+ const i=ST.pi,q=PR[i],w=ST.w[i],ws=w.reduce((a,b)=>a+b,0)||1,R=rank(i),best=R[0],sel=R.find(r=>r.i===ST.sel[i])||best,done=ST.done[i],src=ST.src[i],A=AHPR[src];
+ CRIT.forEach((_,k)=>$('#wv'+k).textContent=fx(w[k]/ws*100,1)+'%');
+ document.querySelectorAll('[data-pre]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pre===src));
+ $('#src').innerHTML=A?`<span class="pill ${A.cr<.1?'gd':'bad'}">AHP · CR ${fx(A.cr,3)} · ${A.cr<.1?'konsisten':'tidak konsisten'}</span>`:`<span class="pill wm">Bobot manual · tanpa AHP</span>`;
+ const stab=CR.filter((_,k)=>rank(i,w.map((v,j)=>j===k?v*2:v))[0].i===best.i).length;
+ const T=topsis(q.alts.map(a=>a[1]),w),pos=CRIT.map((_,k)=>{const r=T.Ap[k]-T.An[k];return r?(T.Y[sel.i][k]-T.An[k])/r:1});
+ const str=pos.map((p,k)=>[T.W[k]*p,k,p]).filter(x=>x[2]>=.6).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>`Kuat di ${CR[x[1]].toLowerCase()}: ${fRaw(x[1],sel.c[x[1]])}`);
+ const wk=pos.map((p,k)=>[T.W[k]*(1-p),k,p]).filter(x=>x[2]<=.5).sort((a,b)=>b[0]-a[0])[0],tr=R.indexOf(sel)+1;
+ $('#mid').innerHTML=`<section class="panel"><h2 style="margin-bottom:4px">Peringkat TOPSIS</h2><p class="mu" style="font-size:12px;margin:0 0 10px">Nilai preferensi C<sub>i</sub> = D⁻ / (D⁺ + D⁻). Makin dekat ke 1, makin dekat ke solusi ideal.</p>${R.map((r,n)=>`<button class="alt" aria-pressed="${r.i===sel.i}" onclick="ST.sel[${i}]=${r.i};drawRes()"><div style="display:flex;justify-content:space-between;gap:8px"><span>${n===0?'<span class="pill gd">Terbaik</span> ':''}${esc(r.n)}</span><b class="num">${fx(r.s)}</b></div><div class="stk" aria-hidden="true"><i style="width:${(r.s*100).toFixed(1)}%;background:var(--ac)"></i></div><div class="mu num" style="font-size:12px;margin-top:5px">D⁺ ${fx(r.dp,4)} · D⁻ ${fx(r.dn,4)} · SAW peringkat ${r.sr}</div></button>`).join('')}</section>`;
+ $('#rec').innerHTML=`<section class="panel tip"><div style="display:flex;gap:14px;align-items:center"><div class="ring" style="--p:${(sel.s*100).toFixed(0)}" role="img" aria-label="Nilai preferensi ${fx(sel.s,2)}"><b>${fx(sel.s,2)}</b></div><div><span class="mu">${sel.i===best.i?'Rekomendasi sistem':'Pilihan Anda'}</span><h2>${esc(sel.n)}</h2></div></div>
+ <h3 style="margin:16px 0 6px">Mengapa pilihan ini</h3><ul style="margin:0;padding-left:18px">${str.map(x=>`<li>${x}</li>`).join('')}${wk?`<li>Perhatikan ${CR[wk[1]].toLowerCase()}: ${fRaw(wk[1],sel.c[wk[1]])}, jauh dari nilai ideal</li>`:''}${sel.i===best.i&&R[1]?`<li>Unggul ${fx(best.s-R[1].s)} poin C<sub>i</sub> dari alternatif kedua (${esc(R[1].n)})</li>`:''}${sel.i!==best.i?`<li>Selisih ${fx(best.s-sel.s)} poin C<sub>i</sub> dari rekomendasi sistem (${esc(best.n)})</li>`:''}<li>SAW menempatkannya di peringkat ${sel.sr}, ${sel.sr===tr?'sama dengan TOPSIS':'TOPSIS di peringkat '+tr}</li></ul>
+ <div class="note">Uji kepekaan: pilihan terbaik tetap sama pada <b>${stab} dari 5</b> skenario saat salah satu kriteria dibobot dua kali lipat. ${stab>=4?'Rekomendasi cukup stabil.':'Hasil sensitif terhadap bobot, jadi tinjau prioritas Anda.'}</div>
+ ${done?`<p class="mu" style="margin:14px 0 0">Keputusan sudah dicatat di riwayat dan sedang dipantau.</p><button style="margin-top:8px" onclick="go('riwayat')">Lihat riwayat</button>`:`<label class="mu" for="nt" style="display:block;margin:14px 0 4px">Catatan keputusan (opsional)</label><textarea id="nt" rows="2" style="width:100%" placeholder="Contoh: berlaku mulai Jumat"></textarea><button class="pri" style="width:100%;margin-top:10px" onclick="apply()">Terapkan keputusan</button>`}</section>`;
+ drawCalc();
+}
+/* ---------- Panel langkah perhitungan ---------- */
+const tb=(h,rows)=>`<div class="tw"><table><tr>${h.map((x,k)=>`<th${k?' class="num"':''}>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr${r.cls?` class="${r.cls}"`:''}>${r.map((c,k)=>`<td${k?' class="num"':''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+function drawCalc(){
+ const i=ST.pi,q=PR[i],X=q.alts.map(a=>a[1]),w=ST.w[i],src=ST.src[i],A=AHPR[src],T=topsis(X,w),S=saw(X,w),nm=q.alts.map(a=>esc(a[0])),H=CR;
+ const tr=T.C.map((_,k)=>k).sort((a,b)=>T.C[b]-T.C[a]),sr=S.V.map((_,k)=>k).sort((a,b)=>S.V[b]-S.V[a]),rT=k=>tr.indexOf(k)+1,rS=k=>sr.indexOf(k)+1,same=tr.every((v,k)=>v===sr[k]);
+ const det=(k,title,body)=>`<details ${ST.open[k]?'open':''} ontoggle="ST.open[${k}]=this.open"><summary>${title}</summary>${body}</details>`;
+ const f4=v=>fx(v,4);
+ const ahpB=A?`<p class="fm">Matriks perbandingan berpasangan sudah ditentukan untuk profil ini (skala Saaty 1–9, baris dibandingkan terhadap kolom).</p>
+ <h4>a. Matriks perbandingan berpasangan</h4>${tb(['',...H],[...A.M.map((r,a)=>[H[a],...r.map(fr)]),['<span class="mu">Σ kolom</span>',...A.cs.map(v=>fx(v,3))]])}
+ <h4>b. Normalisasi dan bobot prioritas</h4><p class="fm">nᵢⱼ = aᵢⱼ / Σ kolom j &nbsp;·&nbsp; wᵢ = rata-rata baris i</p>${tb(['',...H,'Bobot w'],A.N.map((r,a)=>[H[a],...r.map(f4),'<b>'+f4(A.w[a])+'</b>']))}
+ <h4>c. Uji konsistensi</h4>${tb(['','(A·w)ᵢ','(A·w)ᵢ / wᵢ'],H.map((h,a)=>[h,f4(A.Aw[a]),f4(A.Aw[a]/A.w[a])]))}
+ <p class="fm">λmax = ${f4(A.lam)} &nbsp;·&nbsp; CI = (λmax − n)/(n − 1) = ${f4(A.ci)} &nbsp;·&nbsp; RI(n=5) = 1,12 &nbsp;·&nbsp; CR = CI/RI = <b>${f4(A.cr)}</b> → ${A.cr<.1?'konsisten (CR &lt; 0,1)':'tidak konsisten (CR ≥ 0,1)'}</p>`
+ :`<p>Bobot sedang diatur manual lewat slider, jadi tidak dihitung dengan AHP. Pilih salah satu profil prioritas untuk kembali ke bobot AHP.</p>${tb(['Kriteria','Bobot ternormalisasi'],H.map((h,k)=>[h,f4(T.W[k])]))}`;
+ const dmB=`<p class="fm">Data contoh (dummy) untuk masalah: ${esc(q.t)}</p>${tb(['Alternatif',...CRIT.map(c=>`${c.n}<br><span class="mu" style="font-weight:400">${c.u}</span>`)],[...X.map((r,a)=>[nm[a],...r.map((v,j)=>fx(v,j<2?1:0))]),['<span class="mu">Jenis</span>',...CRIT.map(c=>c.t==='b'?'<span class="pill gd">Benefit</span>':'<span class="pill wm">Cost</span>')]])}
+ <p class="fm">${CRIT.map(c=>`${c.n}: ${c.d}`).join(' · ')}</p>`;
+ const tpB=`<h4>a. Normalisasi vektor</h4><p class="fm">rᵢⱼ = xᵢⱼ / √(Σᵢ xᵢⱼ²)</p>${tb(['',...H],[['<span class="mu">√Σx²</span>',...T.div.map(f4)],...T.R.map((r,a)=>[nm[a],...r.map(f4)])])}
+ <h4>b. Matriks ternormalisasi terbobot</h4><p class="fm">yᵢⱼ = wⱼ · rᵢⱼ</p>${tb(['',...H],[['<span class="mu">Bobot w</span>',...T.W.map(f4)],...T.Y.map((r,a)=>[nm[a],...r.map(f4)])])}
+ <h4>c. Solusi ideal positif (A⁺) dan negatif (A⁻)</h4><p class="fm">Benefit: A⁺ = max, A⁻ = min &nbsp;·&nbsp; Cost: A⁺ = min, A⁻ = max</p>${tb(['',...H],[['A⁺',...T.Ap.map(f4)],['A⁻',...T.An.map(f4)]])}
+ <h4>d. Jarak dan nilai preferensi</h4><p class="fm">D⁺ = √Σ(yᵢⱼ − A⁺ⱼ)² &nbsp;·&nbsp; D⁻ = √Σ(yᵢⱼ − A⁻ⱼ)² &nbsp;·&nbsp; Cᵢ = D⁻ / (D⁺ + D⁻)</p>${tb(['Alternatif','D⁺','D⁻','Cᵢ','Peringkat'],tr.map(a=>Object.assign([nm[a],f4(T.Dp[a]),f4(T.Dn[a]),'<b>'+f4(T.C[a])+'</b>',rT(a)],{cls:rT(a)===1?'best':''})))}`;
+ const swB=`<p class="fm">Benefit: rᵢⱼ = xᵢⱼ / max xⱼ &nbsp;·&nbsp; Cost: rᵢⱼ = min xⱼ / xᵢⱼ &nbsp;·&nbsp; Vᵢ = Σ wⱼ · rᵢⱼ</p>${tb(['Alternatif',...H,'Vᵢ','Peringkat SAW','Peringkat TOPSIS'],sr.map(a=>Object.assign([nm[a],...S.Rn[a].map(f4),'<b>'+f4(S.V[a])+'</b>',rS(a),rT(a)],{cls:rS(a)===1?'best':''})))}
+ <div class="note">${same?'Urutan SAW dan TOPSIS sama persis, jadi rekomendasi tidak bergantung pada metode.':tr[0]===sr[0]?'Peringkat pertama SAW dan TOPSIS sama, meski urutan di bawahnya berbeda.':'Peringkat pertama SAW dan TOPSIS berbeda. TOPSIS dipakai sebagai acuan karena memperhitungkan jarak ke solusi ideal sekaligus anti-ideal, sedangkan SAW hanya menjumlahkan nilai terbobot.'}</div>`;
+ $('#calc').innerHTML=`<div class="ph"><h2>Langkah perhitungan</h2><span class="mu" style="font-size:12px">Ikut berubah saat bobot diubah</span></div>
+ ${det(0,'1 · Bobot kriteria '+(A?'dengan AHP ('+src+')':'(manual)'),ahpB)}${det(1,'2 · Matriks keputusan',dmB)}${det(2,'3 · Peringkat dengan TOPSIS',tpB)}${det(3,'4 · SAW sebagai pembanding',swB)}`;
+}
+function apply(){
+ const i=ST.pi,R=rank(i),sel=R.find(r=>r.i===ST.sel[i])||R[0],w=ST.w[i],ws=w.reduce((a,b)=>a+b,0)||1,src=ST.src[i];
+ ST.log.unshift({pid:i,t:new Date(2026,10,21).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}),p:PR[i].k+': '+PR[i].t,a:sel.n,s:fx(sel.s),w:src==='Manual'?'Manual ('+w.map(v=>Math.round(v/ws*100)).join('/')+')':'AHP · '+src,n:($('#nt').value||'').trim()||'-',st:'Dipantau'});
+ ST.done[i]=1;save();toast('Diterapkan: '+sel.n+'. Dicatat di riwayat.');draw();
+}
+/* ---------- Simulasi ---------- */
+function sim(r,p){const o=clamp(r.o*(1-r.e*p/100),5,98),pr=r.p*(1+p/100);return{o,pr,rv:pr*o/100}}
+function vSimulasi(){
+ $('#main').innerHTML=`<div class="bar"><div><h1>Simulasi harga</h1><span class="mu">Coba skenario sebelum memutuskan. Model: permintaan turun sebanding elastisitas tipe kamar.</span></div></div>
+ <div class="g2" style="grid-template-columns:1fr 1.6fr"><section class="panel"><div class="chips" role="group" aria-label="Tipe kamar">${ROOMS.map((r,k)=>`<button aria-pressed="${k===ST.room}" onclick="ST.room=${k};vSimulasi()">${r.n}</button>`).join('')}</div>
+ <label for="pc" style="display:flex;justify-content:space-between"><span>Perubahan harga</span><b class="num" id="pv"></b></label><input id="pc" type="range" min="-20" max="30" step="1" value="${ST.pct}" oninput="ST.pct=+this.value;drawSim()"><div id="sr"></div></section>
+ <section class="panel"><h2 style="margin-bottom:8px">Kurva RevPAR terhadap perubahan harga</h2><div id="sc"></div><div class="note" id="sn"></div></section></div>`;drawSim();
+}
+function drawSim(){
+ const r=ROOMS[ST.room],p=ST.pct,a=sim(r,0),b=sim(r,p),d=(b.rv/a.rv-1)*100,pts=[];for(let x=-20;x<=30;x++)pts.push([x,sim(r,x).rv]);
+ const opt=pts.reduce((m,c)=>c[1]>m[1]?c:m,pts[0]),mn=Math.min(...pts.map(q=>q[1]))*.97,mx=opt[1]*1.03,W=600,H=220,L=14,R=14,T=12,B=26,X=v=>L+(v+20)/50*(W-L-R),Y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
+ $('#pv').textContent=(p>0?'+':'')+p+'%';
+ $('#sr').innerHTML=`<table style="margin-top:12px"><tr><th></th><th class="num">Sekarang</th><th class="num">Skenario</th></tr><tr><td>Harga</td><td class="num">${rp(a.pr)}</td><td class="num">${rp(b.pr)}</td></tr><tr><td>Okupansi</td><td class="num">${a.o.toFixed(0)}%</td><td class="num">${b.o.toFixed(0)}%</td></tr><tr><td>RevPAR</td><td class="num">${rp(a.rv)}</td><td class="num"><b>${rp(b.rv)}</b></td></tr></table>
+ <p class="d ${d>=0?'up':'dn'}" style="margin:10px 0">${d>=0?'▲':'▼'} RevPAR ${d>=0?'naik':'turun'} ${Math.abs(d).toFixed(1).replace('.',',')}%</p><button class="pri" onclick="saveSim()">Simpan skenario ke riwayat</button>`;
+ $('#sc').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Kurva RevPAR"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/><line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" stroke="var(--ln)" stroke-dasharray="3 3"/>
+ ${[-20,-10,0,10,20,30].map(v=>`<text x="${X(v)}" y="${H-6}" text-anchor="middle">${v>0?'+':''}${v}%</text>`).join('')}<circle cx="${X(opt[0])}" cy="${Y(opt[1])}" r="6" fill="var(--gd)"/><text x="${X(opt[0])}" y="${Y(opt[1])-12}" text-anchor="middle">optimal</text><circle cx="${X(p)}" cy="${Y(b.rv)}" r="6" fill="var(--wm)" stroke="var(--sf)" stroke-width="2"/></svg>
+ <div class="mu" style="font-size:12px"><span style="color:var(--wm)">●</span> Skenario Anda &nbsp; <span style="color:var(--gd)">●</span> Titik optimal</div>`;
+ $('#sn').innerHTML=opt[0]===0?`Harga ${r.n} saat ini sudah optimal menurut model.`:`Untuk ${r.n}, harga optimal ada di ${opt[0]>0?'+':''}${opt[0]}% dengan RevPAR ${rp(opt[1])}. ${Math.abs(p-opt[0])<=2?'Skenario Anda sudah dekat titik optimal.':'Geser slider ke titik hijau untuk hasil terbaik.'}`;
+}
+function saveSim(){const r=ROOMS[ST.room],b=sim(r,ST.pct);ST.log.unshift({t:'21 Nov 2026',p:'Simulasi harga '+r.n,a:(ST.pct>0?'+':'')+ST.pct+'% harga',s:'-',w:'-',n:'RevPAR '+rp(b.rv),st:'Skenario'});save();toast('Skenario disimpan di riwayat.')}
+/* ---------- Riwayat ---------- */
+function vRiwayat(){
+ $('#main').innerHTML=`<div class="bar"><div><h1>Riwayat keputusan</h1><span class="mu">Jejak audit: siapa memutuskan apa, dengan bobot dan alasan apa.</span></div><div class="r"><button onclick="copyCsv()">Salin sebagai CSV</button></div></div>
+ <section class="panel">${ST.log.length?`<div class="tw"><table><tr><th>Tanggal</th><th>Masalah</th><th>Keputusan</th><th class="num">Cᵢ TOPSIS</th><th>Bobot</th><th>Catatan</th><th>Status</th></tr>${ST.log.map((l,k)=>`<tr><td>${l.t}</td><td>${esc(l.p)}</td><td>${esc(l.a)}</td><td class="num">${l.s}</td><td>${esc(l.w)}</td><td>${esc(l.n)}</td><td>${l.st==='Dipantau'?`<span class="pill wm">Dipantau</span><br><button style="margin-top:6px;min-height:30px;font-size:12px" onclick="evalu(${k})">Tandai dievaluasi</button>`:`<span class="pill gd">${l.st}</span>`}</td></tr>`).join('')}</table></div>`:`<div class="empty"><h2>Belum ada keputusan</h2><p class="mu">Terapkan keputusan pertama Anda di pusat keputusan.</p><button class="pri" onclick="go('keputusan')">Buka pusat keputusan</button></div>`}</section>`;
+}
+function evalu(k){ST.log[k].st='Dievaluasi';save();toast('Keputusan ditandai sudah dievaluasi.');draw()}
+function copyCsv(){const c=['Tanggal,Masalah,Keputusan,Skor,Bobot,Catatan,Status',...ST.log.map(l=>[l.t,l.p,l.a,l.s,l.w,l.n,l.st].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast('CSV disalin ke clipboard.')).catch(()=>toast('Clipboard diblokir browser. Pilih tabel dan salin manual.'))}
+addEventListener('hashchange',route);route();
+</script></body></html>
